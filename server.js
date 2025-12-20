@@ -613,15 +613,19 @@ app.get('/api/auth/me/:email', async (req, res) => {
 
 
 // ==================== SERVER START ====================
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-    console.log(`🚀 Server running on http://localhost:${PORT}`);
-    console.log(`📊 Admin Panel: http://localhost:${PORT}/admin.html`);
-    // Print default admin credentials for local development
-    console.log('🔐 Default admin credentials — Email: admin@university.edu, Password: admin123');
-});
+// For local development
+if (require.main === module) {
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () => {
+        console.log(`🚀 Server running on http://localhost:${PORT}`);
+        console.log(`📊 Admin Panel: http://localhost:${PORT}/admin.html`);
+        // Print default admin credentials for local development
+        console.log('🔐 Default admin credentials — Email: admin@university.edu, Password: admin123');
+    });
+}
 
-
+// Export for Vercel serverless
+module.exports = app;
 
 // {
 //   "name": "university-socities",
@@ -642,3 +646,4 @@ app.listen(PORT, () => {
 //     "mongoose": "^9.0.0"
 //   }
 // }
+
